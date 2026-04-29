@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Third Eye Roll 👁️ — Royal Sass Competition</title>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,400;0,800;0,900;1,400&family=Space+Mono:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--purple:#4a044e;--gold:#f59e0b;--gold-lt:#fef3c7;--pink:#db2777;--bg:#1a0020;--card:#2d0035;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--bg);color:#fff;font-family:'Raleway',sans-serif;min-height:100vh;overflow-x:hidden;background-image:radial-gradient(ellipse at 50% 0%,rgba(245,158,11,0.06) 0%,transparent 60%);}
+
+/* SPARKLES */
+.sparkle{position:fixed;pointer-events:none;z-index:999;font-size:12px;animation:sparkle-fall linear forwards;}
+@keyframes sparkle-fall{0%{transform:translateY(-20px) rotate(0deg);opacity:1;}100%{transform:translateY(100vh) rotate(720deg);opacity:0;}}
+
+/* HEADER */
+header{text-align:center;padding:32px 20px 20px;position:relative;}
+.crown-svg{width:80px;height:60px;margin:0 auto 12px;display:block;filter:drop-shadow(0 0 12px rgba(245,158,11,0.5));}
+h1{font-family:'Raleway',sans-serif;font-weight:900;font-size:clamp(2.5rem,8vw,5rem);color:var(--gold);text-shadow:0 0 20px rgba(245,158,11,0.4);letter-spacing:2px;line-height:1;}
+.hero-sub{font-style:italic;color:#a78bfa;font-size:1rem;margin-top:8px;}
+.champion-banner{display:inline-flex;align-items:center;gap:10px;background:rgba(245,158,11,0.1);border:1px solid rgba(245,158,11,0.3);border-radius:30px;padding:8px 20px;margin-top:16px;font-size:0.9rem;color:var(--gold);}
+.champion-name{font-weight:800;}
+
+/* MAIN GRID */
+.main{display:grid;grid-template-columns:80px 1fr 300px;gap:24px;max-width:1000px;margin:0 auto;padding:24px 20px;align-items:start;}
+@media(max-width:800px){.main{grid-template-columns:60px 1fr;grid-template-rows:auto auto;}.throne-panel{grid-column:1/-1;}}
+@media(max-width:500px){.main{grid-template-columns:1fr;}}
+
+/* SASS-O-METER */
+.sassometer{display:flex;flex-direction:column;align-items:center;gap:8px;}
+.sasso-label{font-size:0.6rem;text-transform:uppercase;letter-spacing:1px;color:var(--gold);writing-mode:vertical-rl;text-orientation:mixed;transform:rotate(180deg);}
+.sasso-tube{width:28px;height:280px;background:#1a0020;border:3px solid var(--gold);border-radius:14px;position:relative;overflow:hidden;}
+.sasso-fill{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(to top,#dc2626,var(--gold),#fde047);border-radius:12px;transition:height 0.3s ease;height:0%;}
+.sasso-marks{position:absolute;right:-18px;top:0;height:100%;display:flex;flex-direction:column;justify-content:space-between;font-size:0.55rem;color:#888;padding:2px 0;}
+@media(max-width:500px){.sassometer{flex-direction:row;align-items:center;width:100%;}.sasso-tube{width:100%;height:24px;}.sasso-fill{position:absolute;top:0;left:0;bottom:0;right:auto;width:0%;height:100%;}.sasso-marks{display:none;}.sasso-label{writing-mode:horizontal-tb;transform:none;font-size:0.7rem;}}
+
+/* CAMERA SECTION */
+.cam-section{display:flex;flex-direction:column;align-items:center;gap:16px;}
+.cam-outer{position:relative;width:280px;height:280px;}
+.wreath{position:absolute;inset:-20px;z-index:2;pointer-events:none;}
+.cam-frame{width:280px;height:280px;border-radius:50%;overflow:hidden;border:4px solid var(--gold);box-shadow:0 0 30px rgba(245,158,11,0.3),inset 0 0 20px rgba(0,0,0,0.5);position:relative;background:#0d0010;}
+#webcam{width:100%;height:100%;object-fit:cover;transform:scaleX(-1);}
+#overlay-canvas{position:absolute;inset:0;border-radius:50%;transform:scaleX(-1);}
+.roll-indicator{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);background:rgba(245,158,11,0.9);color:#000;font-weight:800;font-size:0.75rem;padding:4px 12px;border-radius:20px;opacity:0;transition:opacity 0.2s;white-space:nowrap;z-index:5;}
+.roll-indicator.show{opacity:1;}
+
+/* SCORE DISPLAY */
+.score-block{text-align:center;}
+.score-num{font-size:2.5rem;font-weight:900;color:var(--gold);line-height:1;}
+.score-label{font-size:0.75rem;color:#888;text-transform:uppercase;letter-spacing:1px;}
+.tier-badge{display:inline-block;background:rgba(245,158,11,0.1);border:1px solid var(--gold);color:var(--gold);padding:4px 12px;border-radius:20px;font-size:0.8rem;font-weight:700;margin-top:8px;}
+
+/* BUTTONS */
+.btn{border:none;border-radius:8px;cursor:pointer;font-family:'Raleway',sans-serif;font-weight:800;transition:0.2s;}
+.btn-gold{background:var(--gold);color:#000;padding:12px 24px;font-size:1rem;box-shadow:0 4px 0 #92400e;}
+.btn-gold:hover{background:#fbbf24;transform:translateY(-1px);}
+.btn-outline{background:transparent;border:2px solid var(--gold);color:var(--gold);padding:8px 16px;font-size:0.85rem;}
+.btn-outline:hover{background:rgba(245,158,11,0.1);}
+.btn-sm{padding:6px 14px;font-size:0.8rem;}
+#btn-mute{position:fixed;top:16px;right:16px;background:rgba(245,158,11,0.1);border:1px solid rgba(245,158,11,0.3);color:var(--gold);border-radius:8px;padding:6px 12px;cursor:pointer;font-size:1rem;z-index:100;}
+
+/* PROCLAMATION CARD */
+#proclamation-area{margin-top:20px;max-width:480px;width:100%;}
+.proclamation{background:linear-gradient(135deg,#2d1500,#3d1f00);border:2px solid var(--gold);border-radius:12px;padding:24px;position:relative;overflow:hidden;animation:scroll-down 0.5s ease;box-shadow:0 8px 32px rgba(0,0,0,0.5);}
+@keyframes scroll-down{from{opacity:0;transform:translateY(-20px);}to{opacity:1;transform:translateY(0);}}
+.proclamation::before{content:'';position:absolute;inset:6px;border:1px solid rgba(245,158,11,0.2);border-radius:8px;pointer-events:none;}
+.proc-header{font-family:'Space Mono',monospace;font-size:0.7rem;color:var(--gold);text-align:center;letter-spacing:2px;margin-bottom:16px;text-transform:uppercase;}
+.proc-text{font-family:'Space Mono',monospace;font-style:italic;font-size:0.95rem;line-height:1.6;color:#fef3c7;text-align:center;}
+.proc-seal{width:50px;height:50px;background:var(--gold);border-radius:50%;margin:16px auto 0;display:flex;align-items:center;justify-content:center;font-size:1.5rem;box-shadow:0 4px 12px rgba(245,158,11,0.4);}
+.proc-footer{display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding-top:12px;border-top:1px solid rgba(245,158,11,0.2);}
+.sass-intensity-badge{background:var(--pink);color:#fff;padding:4px 12px;border-radius:20px;font-size:0.78rem;font-weight:700;}
+.sass-pts{font-size:0.8rem;color:var(--gold);font-weight:700;}
+
+/* THRONE PANEL */
+.throne-panel{background:rgba(45,0,53,0.8);border:1px solid rgba(245,158,11,0.2);border-radius:16px;padding:20px;}
+.throne-title{font-family:'Raleway',sans-serif;font-weight:900;font-size:1.3rem;color:var(--gold);margin-bottom:16px;text-align:center;}
+.throne-entry{display:flex;align-items:center;gap:10px;padding:10px;border-radius:8px;margin-bottom:8px;background:rgba(0,0,0,0.2);}
+.throne-rank{width:28px;height:28px;border-radius:50%;background:rgba(245,158,11,0.2);display:flex;align-items:center;justify-content:center;font-size:0.8rem;font-weight:700;color:var(--gold);flex-shrink:0;}
+.throne-rank.first{background:var(--gold);color:#000;}
+.throne-name{flex:1;font-weight:700;font-size:0.9rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.throne-score{font-family:'Space Mono',monospace;font-size:0.85rem;color:var(--gold);font-weight:700;}
+.name-input-wrap{margin-top:16px;padding-top:16px;border-top:1px solid rgba(245,158,11,0.2);}
+.name-input-wrap label{font-size:0.78rem;color:#888;display:block;margin-bottom:6px;}
+#throne-name{width:100%;background:#0d0010;border:1px solid rgba(245,158,11,0.3);border-radius:8px;padding:8px 12px;color:#fff;font-family:'Raleway',sans-serif;font-size:0.9rem;outline:none;}
+#throne-name:focus{border-color:var(--gold);}
+
+/* NAME ENTRY */
+.challenge-box{background:rgba(0,0,0,0.3);border:1px dashed rgba(245,158,11,0.3);border-radius:10px;padding:14px;margin-top:14px;text-align:center;}
+.challenge-label{font-size:0.75rem;color:#888;margin-bottom:4px;}
+.challenge-target{font-size:1.4rem;font-weight:900;color:var(--pink);}
+
+/* TUTORIAL */
+.tutorial-overlay{position:absolute;inset:0;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0.6);z-index:10;flex-direction:column;gap:8px;pointer-events:none;opacity:0;transition:opacity 0.3s;}
+.tutorial-overlay.show{opacity:1;}
+.tut-arrow{font-size:2rem;animation:bounce-up 1s ease-in-out infinite;}
+@keyframes bounce-up{0%,100%{transform:translateY(0);}50%{transform:translateY(-8px);}}
+.tut-text{font-size:0.75rem;color:#fff;text-align:center;padding:0 20px;}
+
+/* DETECTION STATUS */
+.status-row{display:flex;align-items:center;gap:8px;font-size:0.8rem;color:#888;margin-top:8px;}
+.status-dot{width:8px;height:8px;border-radius:50%;background:#ef4444;flex-shrink:0;}
+.status-dot.ready{background:#22c55e;animation:pulse-dot 1.5s ease infinite;}
+@keyframes pulse-dot{0%,100%{box-shadow:0 0 0 0 rgba(34,197,94,0.4);}50%{box-shadow:0 0 0 6px rgba(34,197,94,0);}}
+
+.start-btn-wrap{text-align:center;margin-top:8px;}
+
+/* STREAK */
+.streak-badge{display:none;background:var(--pink);color:#fff;padding:4px 12px;border-radius:20px;font-size:0.78rem;font-weight:700;margin-top:4px;}
+.streak-badge.show{display:inline-block;animation:pulse 0.5s ease;}
+
+@media(max-width:500px){
+  .cam-outer{width:220px;height:220px;}
+  .cam-frame{width:220px;height:220px;}
+}
+</style>
+</head>
+<body>
+<button id="btn-mute">🔇</button>
+
+<!-- HEADER -->
+<header>
+  <svg class="crown-svg" viewBox="0 0 120 80" fill="none">
+    <polygon points="10,70 10,30 30,50 60,10 90,50 110,30 110,70" fill="#f59e0b" stroke="#92400e" stroke-width="2"/>
+    <rect x="5" y="68" width="110" height="10" rx="3" fill="#f59e0b"/>
+    <circle cx="60" cy="14" r="5" fill="#fff"/>
+    <circle cx="10" cy="30" r="4" fill="#fff"/>
+    <circle cx="110" cy="30" r="4" fill="#fff"/>
+  </svg>
+  <h1>THIRD EYE ROLL 👁️</h1>
+  <p class="hero-sub">Roll your eyes like nobody's watching. (But AI is.)</p>
+  <div class="champion-banner">
+    👑 CURRENT SASS RULER: <span class="champion-name" id="champ-name">No one yet</span> — <span id="champ-score">0</span> sass points
+  </div>
+</header>
+
+<div class="main">
+  <!-- SASS-O-METER -->
+  <div class="sassometer">
+    <span class="sasso-label">SASS-O-METER</span>
+    <div style="position:relative">
+      <div class="sasso-tube">
+        <div class="sasso-fill" id="sasso-fill"></div>
+      </div>
+      <div class="sasso-marks">
+        <span>100</span><span>75</span><span>50</span><span>25</span><span>0</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- CAMERA + MAIN -->
+  <div class="cam-section">
+    <div class="cam-outer">
+      <!-- Wreath SVG -->
+      <svg class="wreath" viewBox="0 0 320 320" fill="none">
+        <g fill="none" stroke="#f59e0b" stroke-width="2" opacity="0.6">
+          <ellipse cx="160" cy="160" rx="152" ry="152" stroke-dasharray="8 6"/>
+          <ellipse cx="160" cy="160" rx="144" ry="144" stroke-dasharray="4 8" opacity="0.4"/>
+        </g>
+        <g fill="#f59e0b" opacity="0.7" font-size="14">
+          <text x="150" y="14" text-anchor="middle">✦</text>
+          <text x="150" y="310" text-anchor="middle">✦</text>
+          <text x="10" y="165" text-anchor="middle">✦</text>
+          <text x="306" y="165" text-anchor="middle">✦</text>
+          <text x="50" y="60" text-anchor="middle">❧</text>
+          <text x="260" y="60" text-anchor="middle" transform="scale(-1,1) translate(-320,0)">❧</text>
+          <text x="50" y="270" text-anchor="middle">❧</text>
+          <text x="260" y="270" text-anchor="middle" transform="scale(-1,1) translate(-320,0)">❧</text>
+        </g>
+      </svg>
+      <div class="cam-frame">
+        <video id="webcam" autoplay playsinline muted></video>
+        <canvas id="overlay-canvas"></canvas>
+        <div class="roll-indicator" id="roll-indicator">👁️ EYE ROLL DETECTED!</div>
+        <div class="tutorial-overlay" id="tutorial-overlay">
+          <div class="tut-arrow">⬆️</div>
+          <div class="tut-text">Roll your eyes upward to score sass points!</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="start-btn-wrap">
+      <div class="status-row" id="status-row">
+        <div class="status-dot" id="status-dot"></div>
+        <span id="status-text">Click to start camera</span>
+      </div>
+      <button class="btn btn-gold" id="btn-start" style="margin-top:8px">START ROLLING 👁️</button>
+    </div>
+
+    <div class="score-block">
+      <div class="score-num" id="score-num">0</div>
+      <div class="score-label">Sass Points</div>
+      <div class="tier-badge" id="tier-badge">Polite Skeptic</div>
+      <div class="streak-badge" id="streak-badge">🔥 STREAK BONUS ×1.5</div>
+    </div>
+
+    <div class="challenge-box" id="challenge-box">
+      <div class="challenge-label">👑 ROYAL CHALLENGE</div>
+      <div class="challenge-target" id="challenge-target">75% SASS</div>
+      <div style="font-size:0.75rem;color:#888;margin-top:4px">Hit exactly this intensity for bonus points!</div>
+    </div>
+
+    <div id="proclamation-area"></div>
+  </div>
+
+  <!-- THRONE PANEL -->
+  <div class="throne-panel">
+    <div class="throne-title">THE THRONE ROOM 👑</div>
+    <div id="throne-list"></div>
+    <div class="name-input-wrap">
+      <label for="throne-name">Claim your throne:</label>
+      <input type="text" id="throne-name" placeholder="Enter your royal name..." maxlength="20">
+      <button class="btn btn-outline btn-sm" id="btn-claim" style="width:100%;margin-top:8px">👑 CLAIM THRONE</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/face_mesh.js" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+<script src="app.js"></script>
+</body>
+</html>
